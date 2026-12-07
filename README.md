@@ -8,7 +8,8 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 
 ## Current prototype
 
-- Start a run with a 40-card collection.
+- Start either the original demo run or a **Real Card Run** built from imported Scryfall card data.
+- Both modes start with a 40-card collection: 24 nonlands and 16 basic lands.
 - Draw five cards at the start of each battle.
 - Each generated 40-card deck contains 24 spells and 16 basic lands.
 - Play at most one land from your hand each turn; lands remain on the battlefield and can be tapped once per turn to produce their matching color of mana.
@@ -36,6 +37,21 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - Traits remain active for the run and are shown in the battle sidebar.
 - Landfall deals exactly 1 damage when a land is played from hand onto the battlefield. Tapping or untapping lands never triggers it. Leyline Touch's starting land does not count as a land play.
 - Arcane Scavenger's bonus stolen cards can exceed deck capacity.
+
+## Real Card Run — first playable pass
+
+Choose **Begin a real card run** on the home screen after importing the Scryfall catalogue in the same browser. The game restores the saved catalogue from IndexedDB when possible.
+
+- The game filters the imported records to cards with supported mana costs and effects. It selects a two-color identity and generates 24 real nonland cards plus 16 matching basic lands.
+- Enemy archives use real cards from the same run colors. The enemy's original archive remains separate from its mutable combat deck, so cards played by the enemy can still be stolen after victory.
+- The existing reward, shop, trait, gold, and deck-capacity systems are shared with Real Card Run. The shop offers real compatible cards and matching basic lands.
+- Real card names, mana costs, Scryfall artwork, rarity, and original Oracle text are retained. Hover a card in your hand to read its original Oracle text.
+- Creatures with numeric power/toughness (within the initial supported range) become one-shot combat cards: power deals damage and toughness grants Guard. They do not remain as battlefield permanents yet.
+- Simple noncreature cards are mapped from numeric Oracle patterns: direct damage, life gain, damage prevention, and +N/+N buffs (mapped to Guard).
+- Complex or unsupported cards are excluded from generated decks for now. Unsupported mana symbols (such as hybrid, phyrexian, X, or colorless costs), variable stats, triggered/activated abilities, and multi-mode effects are not executed. The collection browser still shows all imported cards for reference.
+- This is a deliberately simplified combat translation, not a full Magic rules engine. Card effects are not inferred from arbitrary Oracle text; only the explicit patterns above are mapped.
+
+The original placeholder-card mode remains available through **Begin a run**.
 
 ## Important implementation model
 
@@ -65,7 +81,7 @@ python tools/import_scryfall.py
 
 The generated file is `data/cards.json`. It is intentionally excluded from Git because the complete catalogue is large; regenerate it locally when needed. The importer discovers the current download URL from Scryfall's bulk-data metadata instead of hard-coding a dated URL. It prefers the JSONL export when offered and supports the legacy JSON-array format with the streaming `ijson` dependency.
 
-Each normalized record retains identifiers, name, mana cost/value, colors and color identity, type line, Oracle text, power/toughness, keywords, rarity, set/collector number, image URL, and Scryfall page URL. Treat imported Oracle text as reference data only: the game must explicitly map supported patterns to its own effects before a card can enter a playable deck.
+Each normalized record retains identifiers, name, mana cost/value, colors and color identity, type line, Oracle text, power/toughness, keywords, rarity, set/collector number, image URL, and Scryfall page URL. Real Card Run explicitly maps a small, documented subset of this data to simplified combat effects; all other Oracle text remains reference-only.
 
 Scryfall asks applications to identify themselves with a User-Agent, respect API rate limits, and cache bulk data rather than repeatedly querying individual cards. This importer makes one metadata request and one bulk-file download per run. Review Scryfall's current API documentation and applicable Fan Content Policy before distributing the project or card imagery.
 
@@ -88,15 +104,14 @@ Grant Termux storage permission when Android prompts. To serve the game locally 
 
 ## Current limitations
 
-This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder playable cards and simplified effects. Scryfall data is available in a separate reference catalogue but is not yet used to build playable decks. The game does not reproduce full Oracle rules, implement the stack/priority, mana abilities beyond basic lands, complex creature combat, a map, shops, relics, or persistent run saves. The current mana implementation is a simplified colored-mana system rather than a complete rules-compliant mana engine.
+This is a gameplay prototype, not a complete MTG rules engine. The original placeholder mode remains available, and Real Card Run now uses a limited subset of imported Scryfall cards. The game does not reproduce full Oracle rules, the stack/priority, complex creature combat or permanent creature boards, a branching map, relics, or persistent run saves. Mana payment is a simplified colored-mana system rather than a complete rules-compliant engine.
 
 ## Planned next steps
 
-1. Validate and improve the combat loop and deck accounting.
-2. Validate the Scryfall card catalogue browser on Android and desktop browsers.
-3. Add creature permanents, tap/untap abilities, and a deliberately limited set of safe, explicit playable effects (starting with Garth One-Eye).
-4. Add enemy archetype deck-building rules and encounter progression.
-5. Add a branching roguelike map, rewards, relics, and run persistence.
+1. Test Real Card Run with the imported catalogue on Android and desktop browsers.
+2. Expand the explicit damage, healing, and Guard mappings while keeping unsupported Oracle abilities inert.
+3. Add creature permanents, combat interactions, and tap/untap abilities.
+4. Add a branching roguelike map, relics, and run persistence.
 
 ## Legal note
 
