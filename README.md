@@ -27,6 +27,12 @@ The enemy state deliberately keeps two separate collections:
 
 The player's `playerDeck` tracks all cards still available for the run. Drawing moves cards between the draw pile and hand without consuming them; playing a card removes it from `playerDeck` permanently.
 
+## Play-test status
+
+- Manual browser play-test reported by the project owner: **12/12 checks passed**.
+- Checks covered the 40-card starting collection, drawing, permanent player-card consumption, mana validation, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout.
+- This is a user-reported play-test result; no automated test suite or independent cross-browser verification has been run yet.
+
 ## Current limitations
 
 This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder card names and simplified effects. It does not yet import Scryfall data, reproduce full Oracle text, implement the stack/priority, lands, complex creature combat, a map, shops, relics, or persistent save files.
