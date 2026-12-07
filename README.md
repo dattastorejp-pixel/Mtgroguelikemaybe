@@ -19,6 +19,12 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - Each enemy receives a generated 40-card registered archive and a separate combat deck.
 - Enemy cards played during combat are removed from its combat deck, but never from its registered archive.
 - After victory, reward theft fills the player's land count toward 16 first. Remaining slots are filled by a random sample of the enemy's nonland creatures and spells, preserving the archive's creature-to-spell mix as a natural random ratio. If a category is exhausted, remaining archive cards can fill the gap. Rewards stop at 40 cards or when the archive runs out; cards already played by the enemy remain eligible.
+- Victory gold is awarded by encounter tier: first/easy 8, second/normal 10, hard 15, every third/elite 20, and every fifth/boss 30 (boss reward takes priority). Gold carries between shops.
+- Every victory is followed by a shop with five randomized card offers. Basic lands cost 2 gold; common spells 3; common creatures 4; uncommon 6; rare 10; epic 15; legendary 25.
+- Shop purchases are unlimited by deck size or deck capacity; gold is the only purchase restriction. Purchased cards can take the deck above 40 (for example, 50/40).
+- The shop rerolls its full stock for 2, 4, 6, 8… gold per reroll. Frozen offers remain in place through rerolls; freezing is free. Reroll cost resets at the next shop.
+- A permanent run upgrade increases the displayed deck-capacity stat by 1 for cumulative costs of 1, 3, 6, 10, 15… gold. Capacity is a progression stat only and does not restrict purchases or increase the enemy-steal target.
+- The enemy-steal reward remains capped at 40 cards: if the player's deck is 40 or more, no cards are stolen; if below 40, only enough are stolen to reach 40, prioritizing lands toward 16 first.
 - The next encounter uses a new enemy archetype.
 
 ## Important implementation model
