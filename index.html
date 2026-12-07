@@ -195,18 +195,18 @@ function convertScryfallCard(raw){
   if(!/^-?\d+$/.test(p)||! /^\d+$/.test(t))return null;
   value=Number(p);blockValue=Number(t);
   const creatureOracle=String(raw.oracle_text||"");
-  const equipmentBonus=creatureOracle.match(/equipped creature gets? \+(\d+)\/(\d+)/i);if(equipmentBonus){equipmentDamageBonus=Math.min(12,Number(equipmentBonus[1])||0);equipmentGuardBonus=Math.min(10,Number(equipmentBonus[2])||0);}
-  const fixedCounter=creatureOracle.match(/(?:put|enters? (?:the battlefield )?with)\s+(a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+\+(\d+)\/(\d+)\s+counters?/i);
+  const equipmentBonus=creatureOracle.match(/equipped creature gets? \+(\d+)\/\+?(\d+)/i);if(equipmentBonus){equipmentDamageBonus=Math.min(12,Number(equipmentBonus[1])||0);equipmentGuardBonus=Math.min(10,Number(equipmentBonus[2])||0);}
+  const fixedCounter=creatureOracle.match(/(?:put|enters? (?:the battlefield )?with)\s+(a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+\+(\d+)\/\+?(\d+)\s+counters?/i);
   if(fixedCounter){const counts={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10},count=counts[String(fixedCounter[1]).toLowerCase()]||Number(fixedCounter[1]),power=Number(fixedCounter[2]),toughness=Number(fixedCounter[3]);if(count>0&&count<=12&&power<=12&&toughness<=10){value+=count*power;blockValue+=count*toughness;}}
-  const selfBonus=creatureOracle.match(/(?:this creature|it) gets? \+(\d+)\/(\d+)/i);if(selfBonus){const extra=Number(selfBonus[1]),guard=Number(selfBonus[2]);if(extra>0&&extra<=12)value+=extra;if(guard>0&&guard<=10)blockValue+=guard;}
+  const selfBonus=creatureOracle.match(/(?:this creature|it) gets? \+(\d+)\/\+?(\d+)/i);if(selfBonus){const extra=Number(selfBonus[1]),guard=Number(selfBonus[2]);if(extra>0&&extra<=12)value+=extra;if(guard>0&&guard<=10)blockValue+=guard;}
   if(/add one mana of any color/i.test(creatureOracle))manaAbility="any";
   else {const manaMatch=creatureOracle.match(/add \{([WUBRG])\}(?:\s+\{([WUBRG])\})?/i);if(manaMatch)manaAbility=(manaMatch[1]+(manaMatch[2]||"")).toUpperCase();}
   if(value<0||value>20||blockValue<1||blockValue>10)return null;
   type="Creature";effect="creature";text="Deal "+value+" damage and gain "+blockValue+" Guard."+(equipmentDamageBonus||equipmentGuardBonus?" Your creatures get +"+equipmentDamageBonus+"/+"+equipmentGuardBonus+" for this battle.":"")+(manaAbility?" Produces "+(manaAbility==="any"?"1 mana of any color":manaAbility.length+" mana")+" immediately when played.":"");
  }else{
   const oracle=String(raw.oracle_text||"");
-  if(/\bEquipment\b/i.test(raw.type_line)&&/equipped creature gets? \+(\d+)\/(\d+)/i.test(oracle)){
-   const bonus=oracle.match(/equipped creature gets? \+(\d+)\/(\d+)/i);equipmentDamageBonus=Math.min(12,Number(bonus[1])||0);equipmentGuardBonus=Math.min(10,Number(bonus[2])||0);type="Equipment";effect="equipment";value=equipmentDamageBonus;blockValue=equipmentGuardBonus;text="All your creatures get +"+equipmentDamageBonus+"/+"+equipmentGuardBonus+" for this battle.";
+  if(/\bEquipment\b/i.test(raw.type_line)&&/equipped creature gets? \+(\d+)\/\+?(\d+)/i.test(oracle)){
+   const bonus=oracle.match(/equipped creature gets? \+(\d+)\/\+?(\d+)/i);equipmentDamageBonus=Math.min(12,Number(bonus[1])||0);equipmentGuardBonus=Math.min(10,Number(bonus[2])||0);type="Equipment";effect="equipment";value=equipmentDamageBonus;blockValue=equipmentGuardBonus;text="All your creatures get +"+equipmentDamageBonus+"/+"+equipmentGuardBonus+" for this battle.";
   }else{
   if(!/(^|\s)(Instant|Sorcery|Enchantment|Artifact)(\s|$)/.test(typeHead))return null;
   if(oracle.includes(":")||/\b(choose one|choose two|kicker|flashback|suspend|cycling|sacrifice|as an additional cost)\b/i.test(oracle))return null;
@@ -216,7 +216,7 @@ function convertScryfallCard(raw){
   [...oracle.matchAll(/\btarget player loses?\s+(\d+)\s+life\b/gi)].forEach(x=>add("lifeLoss",x[1]));
   [...oracle.matchAll(/\byou gain\s+(\d+)\s+life\b/gi)].forEach(x=>add("heal",x[1]));
   [...oracle.matchAll(/\bprevent(?: the next)?\s+(\d+)\s+damage\b/gi)].forEach(x=>add("block",x[1]));
-  if(!effects.length){const m=oracle.match(/^\s*(?:up to )?(?:one )?target creature(?: you control)? gets \+(\d+)\/(\d+) until end of turn\.?\s*$/i);if(m&&Number(m[1])>0&&Number(m[1])<=12)effects.push({effect:"creatureBuff",value:Number(m[1])});}
+  if(!effects.length){const m=oracle.match(/^\s*(?:up to )?(?:one )?target creature(?: you control)? gets \+(\d+)\/\+?(\d+) until end of turn\.?\s*$/i);if(m&&Number(m[1])>0&&Number(m[1])<=12)effects.push({effect:"creatureBuff",value:Number(m[1])});}
   if(!effects.length)return null;
   effect=effects.length===1?effects[0].effect:"multi";value=effects[0].value;
   text=effects.map(x=>x.effect==="damage"?"Deal "+x.value+" damage.":x.effect==="lifeLoss"?"Opponent loses "+x.value+" HP.":x.effect==="heal"?"Restore "+x.value+" HP.":x.effect==="block"?"Gain "+x.value+" Guard.":"All your creatures get +"+x.value+" damage for this battle.").join(" ");
