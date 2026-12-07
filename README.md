@@ -4,7 +4,7 @@ A small, self-contained browser prototype exploring a Slay the Spire-style card 
 
 ## Run it
 
-Open `index.html` in a modern desktop or mobile browser. No build step or dependencies are required.
+Open `index.html` in a modern desktop or mobile browser. No build step or dependencies are required. The Scryfall catalogue browser is available from the home screen; import your generated `cards.json` file there.
 
 ## Current prototype
 
@@ -50,15 +50,32 @@ Each normalized record retains identifiers, name, mana cost/value, colors and co
 
 Scryfall asks applications to identify themselves with a User-Agent, respect API rate limits, and cache bulk data rather than repeatedly querying individual cards. This importer makes one metadata request and one bulk-file download per run. Review Scryfall's current API documentation and applicable Fan Content Policy before distributing the project or card imagery.
 
+## Scryfall catalogue browser
+
+The home screen now includes a **Card collection** browser. Choose the generated `data/cards.json` file to browse the imported catalogue by card name, Oracle text, color identity, and card type. Results are paginated and card images load only for visible results. The browser attempts to save the imported catalogue in IndexedDB so it can be restored on later visits in the same browser.
+
+The project owner successfully ran the importer in Termux and reported **31,882 paper cards** written to a 22 MB `data/cards.json` file on 2026-12-07. This confirms the importer works in that Termux environment; the browser feature still needs hands-on testing on the target Android browser.
+
+### Importing from Termux on Android
+
+After the importer completes, make the file visible to Android's file picker:
+
+```bash
+termux-setup-storage
+cp ~/Mtgroguelikemaybe/data/cards.json ~/storage/shared/Download/mana-run-cards.json
+```
+
+Grant Termux storage permission when Android prompts. Open Mana Run in your browser, choose **Card collection**, and select `mana-run-cards.json` from Downloads. The catalogue stays local to that browser profile; the large JSON file is not committed to Git.
+
 ## Current limitations
 
-This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder card names and simplified effects. It does not yet import Scryfall data, reproduce full Oracle text, implement the stack/priority, lands, complex creature combat, a map, shops, relics, or persistent save files.
+This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder playable cards and simplified effects. Scryfall data is available in a separate reference catalogue but is not yet used to build playable decks. The game does not reproduce full Oracle rules, implement the stack/priority, land-based mana, complex creature combat, a map, shops, relics, or persistent run saves.
 
 ## Planned next steps
 
 1. Validate and improve the combat loop and deck accounting.
-2. Add a Scryfall bulk-data importer and local card catalogue.
-3. Map supported card characteristics to a safe, explicit effect system.
+2. Validate the Scryfall card catalogue browser on Android and desktop browsers.
+3. Map a deliberately limited set of card characteristics to a safe, explicit playable-effect system.
 4. Add enemy archetype deck-building rules and encounter progression.
 5. Add a branching roguelike map, rewards, relics, and run persistence.
 
