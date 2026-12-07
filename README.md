@@ -33,6 +33,23 @@ The player's `playerDeck` tracks all cards still available for the run. Drawing 
 - Checks covered the 40-card starting collection, drawing, permanent player-card consumption, mana validation, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout.
 - This is a user-reported play-test result; no automated test suite or independent cross-browser verification has been run yet.
 
+## Scryfall card catalogue importer
+
+The first data-integration step is an offline importer. It downloads Scryfall's **Oracle Cards** bulk export, filters to ordinary paper card records with a supported single-face layout, and writes a normalized local JSON catalogue. It does not replace the current demo deck or make imported cards playable yet.
+
+### Run the importer
+
+```bash
+python -m pip install -r requirements.txt
+python tools/import_scryfall.py
+```
+
+The generated file is `data/cards.json`. It is intentionally excluded from Git because the complete catalogue is large; regenerate it locally when needed. The importer discovers the current download URL from Scryfall's bulk-data metadata instead of hard-coding a dated URL. It prefers the JSONL export when offered and supports the legacy JSON-array format with the streaming `ijson` dependency.
+
+Each normalized record retains identifiers, name, mana cost/value, colors and color identity, type line, Oracle text, power/toughness, keywords, rarity, set/collector number, image URL, and Scryfall page URL. Treat imported Oracle text as reference data only: the game must explicitly map supported patterns to its own effects before a card can enter a playable deck.
+
+Scryfall asks applications to identify themselves with a User-Agent, respect API rate limits, and cache bulk data rather than repeatedly querying individual cards. This importer makes one metadata request and one bulk-file download per run. Review Scryfall's current API documentation and applicable Fan Content Policy before distributing the project or card imagery.
+
 ## Current limitations
 
 This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder card names and simplified effects. It does not yet import Scryfall data, reproduce full Oracle text, implement the stack/priority, lands, complex creature combat, a map, shops, relics, or persistent save files.
