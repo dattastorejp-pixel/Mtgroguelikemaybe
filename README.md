@@ -10,7 +10,10 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 
 - Start a run with a 40-card collection.
 - Draw five cards at the start of each battle.
-- Each generated 40-card deck contains 24 spells and 16 basic lands.\n- Play at most one land from your hand each turn; lands remain on the battlefield and can be tapped once per turn to produce their matching color of mana.\n- Spell costs use colored mana symbols plus generic costs (for example, `{1}{R}`); tap lands to add mana to your pool, then play a spell when its cost can be paid. Unspent mana empties at the end of your turn.\n- Draw two more cards at the start of later turns.
+- Each generated 40-card deck contains 24 spells and 16 basic lands.
+- Play at most one land from your hand each turn; lands remain on the battlefield and can be tapped once per turn to produce their matching color of mana.
+- Spell costs use colored mana symbols plus generic costs (for example, `{1}{R}`); tap lands to add mana to your pool, then play a spell when its cost can be paid. Unspent mana empties at the end of your turn.
+- Draw two more cards at the start of later turns.
 - Cards can deal damage, grant guard, or restore health.
 - A played player card is permanently removed from the run's available collection.
 - Each enemy receives a generated 40-card registered archive and a separate combat deck.
