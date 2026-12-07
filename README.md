@@ -18,7 +18,7 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - A played player card is permanently removed from the run's available collection.
 - Each enemy receives a generated 40-card registered archive and a separate combat deck.
 - Enemy cards played during combat are removed from its combat deck, but never from its registered archive.
-- After victory, random cards are copied from the original registered archive—including cards the enemy already played—until the player's collection reaches 40, or the archive runs out.
+- After victory, reward theft fills the player's land count toward 16 first. Remaining slots are filled by a random sample of the enemy's nonland creatures and spells, preserving the archive's creature-to-spell mix as a natural random ratio. If a category is exhausted, remaining archive cards can fill the gap. Rewards stop at 40 cards or when the archive runs out; cards already played by the enemy remain eligible.
 - The next encounter uses a new enemy archetype.
 
 ## Important implementation model
