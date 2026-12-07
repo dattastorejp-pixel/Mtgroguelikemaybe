@@ -131,7 +131,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margi
 </section>
 
 <section id="reward" class="hidden">
- <div class="panel reward"><div class="big">🏆</div><div class="eyebrow">Encounter won</div><h1 style="font-size:38px">You claimed their magic.</h1><p class="lead" style="margin:0 auto">Your opponent's combat deck is exhausted, but their registered archive remains intact. Choose the next encounter when you're ready.</p><div class="reward-grid" id="stolenCards"></div><div class="rules" style="max-width:650px;margin:22px auto"><div class="rule"><b id="rewardStolen">0</b><span>Cards stolen</span></div><div class="rule"><b id="rewardDeck">40 / 40</b><span>Your new deck</span></div><div class="rule"><b id="rewardConsumed">0</b><span>Cards consumed this battle</span></div><div class="rule"><b id="rewardGold">0</b><span>Gold earned</span></div></div><div class="actions" style="justify-content:center"><button class="primary" id="enterShop">Enter shop →</button><button class="ghost" id="newRun">Start new run</button></div></div>
+ <div class="panel reward"><div class="big">🏆</div><div class="eyebrow">Encounter won</div><h1 style="font-size:38px">You claimed their magic.</h1><p class="lead" style="margin:0 auto">Your opponent's combat deck is exhausted, but their registered archive remains intact. Choose the next encounter when you're ready.</p><div class="reward-grid" id="stolenCards"></div><div class="rules" style="max-width:650px;margin:22px auto"><div class="rule"><b id="rewardStolen">0</b><span>Cards stolen</span></div><div class="rule"><b id="rewardDeck">40 / 40</b><span>Your new deck</span></div><div class="rule"><b id="rewardConsumed">0</b><span>Cards consumed this battle</span></div><div class="rule"><b id="rewardGold">0</b><span>Gold earned</span></div><div class="rule"><b id="rewardHp">50 / 50</b><span>Vitality restored</span></div></div><div class="actions" style="justify-content:center"><button class="primary" id="enterShop">Enter shop →</button><button class="ghost" id="newRun">Start new run</button></div></div>
 </section>
 <section id="shop" class="hidden">
  <div class="run-head"><div><div class="eyebrow">Between encounters</div><h2 style="margin:5px 0 0">The Arcane Market</h2><div class="enemy-sub">Buy cards, improve your deck capacity, and save gold for future shops.</div></div><div class="run-stats"><span class="pill">Gold <b id="shopGold">0</b> ◈</span><span class="pill">Deck <b id="shopDeck">40</b></span><span class="pill">Capacity <b id="shopCapacity">40</b></span></div></div>
@@ -249,6 +249,9 @@ function selectVictoryRewards(archive,deck){
 }
 function winBattle(){
  phase="over";wins++;
+ const hpRecovered=Math.max(0,playerMax-playerHp);
+ playerHp=playerMax;
+ if(hpRecovered>0)log("Victory restores "+hpRecovered+" HP. Your vitality is fully replenished.");
  lastStolen=selectVictoryRewards(enemyRegistered,playerDeck);
  playerDeck.push(...lastStolen.map((c,i)=>({...c,id:"stolen"+battleNo+"-"+i+"-"+Math.random().toString(36).slice(2,6)})));
  $("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at or above 40 cards. No refill needed.</span>';
@@ -262,6 +265,7 @@ function winBattle(){
  const spells=lastStolen.length-lands-creatures;
  log("Victory! Stole "+lastStolen.length+" card(s): "+lands+" lands, "+creatures+" creatures, "+spells+" spells.");
  $("rewardGold").textContent=lastGoldReward;
+ $("rewardHp").textContent=playerHp+" / "+playerMax;
  setScreen("reward");
 }
 
