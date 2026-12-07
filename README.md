@@ -10,7 +10,7 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 
 - Start a run with a 40-card collection.
 - Draw five cards at the start of each battle.
-- Three mana per player turn; draw two more cards at the start of later turns.
+- Each generated 40-card deck contains 24 spells and 16 basic lands.\n- Play at most one land from your hand each turn; lands remain on the battlefield and can be tapped once per turn to produce their matching color of mana.\n- Spell costs use colored mana symbols plus generic costs (for example, `{1}{R}`); tap lands to add mana to your pool, then play a spell when its cost can be paid. Unspent mana empties at the end of your turn.\n- Draw two more cards at the start of later turns.
 - Cards can deal damage, grant guard, or restore health.
 - A played player card is permanently removed from the run's available collection.
 - Each enemy receives a generated 40-card registered archive and a separate combat deck.
@@ -25,12 +25,12 @@ The enemy state deliberately keeps two separate collections:
 - `enemyRegistered`: immutable source used for post-battle card theft.
 - `enemyCombat`: mutable battle deck; played cards are removed from it.
 
-The player's `playerDeck` tracks all cards still available for the run. Drawing moves cards between the draw pile and hand without consuming them; playing a card removes it from `playerDeck` permanently.
+The player's `playerDeck` tracks all cards still available for the run. Drawing moves cards between the draw pile and hand without consuming them. Playing a spell removes it from `playerDeck` permanently; playing a land also removes it from `playerDeck`, but the land remains on the battlefield as a reusable mana source. Enemy lands work the same way for the simplified opponent AI.
 
 ## Play-test status
 
 - Manual browser play-test reported by the project owner: **12/12 checks passed**.
-- Checks covered the 40-card starting collection, drawing, permanent player-card consumption, mana validation, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout.
+- Checks covered the 40-card starting collection, drawing, permanent player-card consumption, colored mana payment, land limits and tapping, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout.
 - This is a user-reported play-test result; no automated test suite or independent cross-browser verification has been run yet.
 
 ## Scryfall card catalogue importer
@@ -69,13 +69,13 @@ Grant Termux storage permission when Android prompts. To serve the game locally 
 
 ## Current limitations
 
-This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder playable cards and simplified effects. Scryfall data is available in a separate reference catalogue but is not yet used to build playable decks. The game does not reproduce full Oracle rules, implement the stack/priority, land-based mana, complex creature combat, a map, shops, relics, or persistent run saves.
+This is a gameplay prototype, not a complete MTG rules engine. It uses original placeholder playable cards and simplified effects. Scryfall data is available in a separate reference catalogue but is not yet used to build playable decks. The game does not reproduce full Oracle rules, implement the stack/priority, mana abilities beyond basic lands, complex creature combat, a map, shops, relics, or persistent run saves. The current mana implementation is a simplified colored-mana system rather than a complete rules-compliant mana engine.
 
 ## Planned next steps
 
 1. Validate and improve the combat loop and deck accounting.
 2. Validate the Scryfall card catalogue browser on Android and desktop browsers.
-3. Map a deliberately limited set of card characteristics to a safe, explicit playable-effect system.
+3. Add creature permanents, tap/untap abilities, and a deliberately limited set of safe, explicit playable effects (starting with Garth One-Eye).
 4. Add enemy archetype deck-building rules and encounter progression.
 5. Add a branching roguelike map, rewards, relics, and run persistence.
 
