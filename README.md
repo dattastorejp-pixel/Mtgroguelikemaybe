@@ -16,16 +16,17 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - Spell costs use colored mana symbols plus generic costs (for example, `{1}{R}`); tap lands to add mana to your pool, then play a spell when its cost can be paid. Unspent mana empties at the end of your turn.
 - Draw two more cards at the start of later turns.
 - Cards can deal damage, grant guard, or restore health.
-- A played player card is permanently removed from the run's available collection.
+- Playing a player card uses it for the current battle only. All cards return to the deck after victory.
 - Each enemy receives a generated 40-card registered archive and a separate combat deck.
 - Enemy cards played during combat are removed from its combat deck, but never from its registered archive.
-- After victory, reward theft fills the player's land count toward 16 first. Remaining slots are filled by a random sample of the enemy's nonland creatures and spells, preserving the archive's creature-to-spell mix as a natural random ratio. If a category is exhausted, remaining archive cards can fill the gap. Rewards stop at 40 cards or when the archive runs out; cards already played by the enemy remain eligible.
+- After every victory, steal exactly 5 random cards from the enemy's original archive: 2 lands and 3 nonlands. Cards played by the enemy remain eligible because theft samples from the original archive.
+- Then choose exactly 2 lands and 3 nonlands from your own deck to remove. The five-for-five exchange keeps the deck size stable; cards played during the battle return before this selection. The shop follows the removal step.
 - Victory gold is awarded by encounter tier: first/easy 8, second/normal 10, hard 15, every third/elite 20, and every fifth/boss 30 (boss reward takes priority). Gold carries between shops.
 - Every victory is followed by a shop with five randomized card offers. Basic lands cost 2 gold; common spells 3; common creatures 4; uncommon 6; rare 10; epic 15; legendary 25.
 - Shop purchases are unlimited by deck size or deck capacity; gold is the only purchase restriction. Purchased cards can take the deck above 40 (for example, 50/40).
 - The shop rerolls its full stock for 2, 4, 6, 8… gold per reroll. Frozen offers remain in place through rerolls; freezing is free. Reroll cost resets at the next shop.
 - A permanent run upgrade increases the displayed deck-capacity stat by 1 for cumulative costs of 1, 3, 6, 10, 15… gold. Capacity is a progression stat only and does not restrict purchases or increase the enemy-steal target.
-- The enemy-steal reward remains capped at 40 cards: if the player's deck is 40 or more, no cards are stolen; if below 40, only enough are stolen to reach 40, prioritizing lands toward 16 first.
+- Victory theft is a fixed 2-land/3-nonland exchange and is not controlled by deck capacity. Shop purchases can still increase deck size; the next victory still exchanges exactly five cards.
 - The next encounter uses a new enemy archetype.
 
 ## Run traits
@@ -60,12 +61,12 @@ The enemy state deliberately keeps two separate collections:
 - `enemyRegistered`: immutable source used for post-battle card theft.
 - `enemyCombat`: mutable battle deck; played cards are removed from it.
 
-The player's `playerDeck` tracks all cards still available for the run. Drawing moves cards between the draw pile and hand without consuming them. Playing a spell removes it from `playerDeck` permanently; playing a land also removes it from `playerDeck`, but the land remains on the battlefield as a reusable mana source. Enemy lands work the same way for the simplified opponent AI.
+The player's `playerDeck` is the persistent run collection. Drawing and playing cards only move/use battle copies; the original collection is preserved for the next battle. After victory, five random enemy cards (2 lands and 3 nonlands) are added, then the player selects five cards to remove (2 lands and 3 nonlands). Enemy lands work the same way for the simplified opponent AI.
 
 ## Play-test status
 
 - Manual browser play-test reported by the project owner: **12/12 checks passed**.
-- Those checks covered the original demo mode: the 40-card starting collection, drawing, permanent player-card consumption, colored mana payment, land limits and tapping, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout. Real Card Run was added afterward and has not yet been play-tested.
+- The original demo-mode checks covered the 40-card starting collection, drawing, colored mana payment, land limits and tapping, guard/block, enemy card consumption and intent, victory rewards, defeat handling, and responsive layout. The fixed 2-land/3-nonland victory exchange and removal-selection screen have been added but still need browser gameplay testing. Real Card Run has not yet been play-tested.
 - This is a user-reported play-test result; no automated test suite or independent cross-browser verification has been run yet.
 
 ## Scryfall card catalogue importer
