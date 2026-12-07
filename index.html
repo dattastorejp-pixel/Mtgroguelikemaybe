@@ -124,7 +124,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margi
     </section>
     <aside class="panel side">
       <div class="sidebox"><div class="eyebrow">Your arsenal</div><div class="side-row"><span>Available cards</span><strong id="sideDeck">40 / 40</strong></div><div class="side-row"><span>Cards consumed</span><strong id="consumed">0</strong></div><div class="side-row"><span>Cards in hand</span><strong id="handCount">5</strong></div></div>
-      <div class="sidebox"><div class="eyebrow">Enemy archive</div><div class="side-row"><span>Registered cards</span><strong id="enemyRegistered">40</strong></div><div class="side-row"><span>Combat cards left</span><strong id="enemyCombat">40</strong></div><div class="side-row"><span>Enemy cards played</span><strong id="enemyUsed">0</strong></div><div class="notice">The archive never changes during battle. Victory theft samples from this original 40-card list.</div></div>
+      <div class="sidebox"><div class="eyebrow">Enemy archive</div><div class="side-row"><span>Registered cards</span><strong id="enemyRegistered">40</strong></div><div class="side-row"><span>Combat cards left</span><strong id="enemyCombat">40</strong></div><div class="side-row"><span>Enemy cards played</span><strong id="enemyUsed">0</strong></div><div class="notice">The archive never changes during battle. Victory theft samples from this original 40-card list, refilling your deck up to its current upgraded capacity.</div></div>
       <div class="sidebox"><div class="eyebrow">Battle log</div><div class="log" id="log"><div>Your run begins.</div></div></div>
     </aside>
   </div>
@@ -233,7 +233,7 @@ function endTurn(){
 }
 function tapPlayerLand(id){if(phase!=="player")return;const land=playerLands.find(item=>item.id===id);if(!land||land.tapped)return;land.tapped=true;manaPool[land.manaColor]++;log(land.name+" produces "+land.manaColor+" mana.");render();}
 function selectVictoryRewards(archive,deck){
- const slots=Math.max(0,40-deck.length);
+ const slots=Math.max(0,deckCapacity-deck.length);
  if(!slots)return [];
  const currentLands=deck.filter(card=>card.type==="Land").length;
  const landsNeeded=Math.max(0,16-currentLands);
@@ -256,7 +256,7 @@ function winBattle(){
  if(hpRecovered>0)log("Victory restores "+hpRecovered+" HP. Your vitality is fully replenished.");
  lastStolen=selectVictoryRewards(enemyRegistered,playerDeck);
  playerDeck.push(...lastStolen.map((c,i)=>({...c,id:"stolen"+battleNo+"-"+i+"-"+Math.random().toString(36).slice(2,6)})));
- $("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at or above 40 cards. No refill needed.</span>';
+ $("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at or above its current capacity. No refill needed.</span>';
  $("rewardStolen").textContent=lastStolen.length;
  lastGoldReward=goldRewardForBattle(battleNo);gold+=lastGoldReward;
  $("rewardDeck").textContent=playerDeck.length+" / "+deckCapacity;
