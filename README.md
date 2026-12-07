@@ -27,6 +27,16 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - The enemy-steal reward remains capped at 40 cards: if the player's deck is 40 or more, no cards are stolen; if below 40, only enough are stolen to reach 40, prioritizing lands toward 16 first.
 - The next encounter uses a new enemy archetype.
 
+## Run traits
+
+- A run begins with a draft of three random passive traits; choose one before the first battle.
+- After every five victories (5, 10, 15, 20, etc.), choose one additional trait from three new options before entering the shop.
+- The initial pool contains 40 unique traits across Common, Rare, Epic, and Legendary rarities. Owned traits are excluded from later drafts.
+- Trait rarity is weighted: Common 50%, Rare 30%, Epic 15%, Legendary 5%. If a rarity is exhausted, the draft falls back to another available trait.
+- Traits remain active for the run and are shown in the battle sidebar.
+- Landfall deals exactly 1 damage when a land is played from hand onto the battlefield. Tapping or untapping lands never triggers it. Leyline Touch's starting land does not count as a land play.
+- Arcane Scavenger's bonus stolen cards can exceed deck capacity.
+
 ## Important implementation model
 
 The enemy state deliberately keeps two separate collections:
