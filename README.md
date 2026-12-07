@@ -45,7 +45,7 @@ Choose **Begin a real card run** on the home screen after importing the Scryfall
 
 - The game filters the imported records to cards with supported mana costs and effects. It selects a two-color identity and generates 24 real nonland cards plus 16 matching basic lands.
 - Enemy archives use real cards from the same run colors. The enemy's original archive remains separate from its mutable combat deck, so cards played by the enemy can still be stolen after victory.
-- The existing reward, shop, trait, gold, and deck-capacity systems are shared with Real Card Run. The shop offers real compatible cards and matching basic lands.
+- The existing reward, shop, trait, gold, and deck-capacity systems are shared with Real Card Run. The shop can offer any supported playable card from the imported catalogue, regardless of your or the enemy's color identity, plus basic lands of all five colors. Off-color purchases may be difficult to cast until you acquire matching lands.
 - Real card names, mana costs, Scryfall artwork, rarity, and original Oracle text are retained. Hover a card in your hand to read its original Oracle text.
 - Creatures with numeric power/toughness (within the initial supported range) become one-shot combat cards: power deals damage and toughness grants Guard. They do not remain as battlefield permanents yet.
 - Simple noncreature cards are mapped from numeric Oracle patterns: direct damage, life gain, damage prevention, and +N/+N buffs (mapped to Guard).
