@@ -226,7 +226,7 @@ function convertScryfallCard(raw){
   [...oracle.matchAll(/\byou mill\s+(a|one|two|three|four|five|\d+)\s+cards?\b/gi)].forEach(x=>add("millSelf",numberWords[String(x[1]).toLowerCase()]||x[1]));
   if(!effects.length){const m=oracle.match(/^\s*(?:up to )?(?:one )?target creature(?: you control)? gets \+(\d+)\/\+?(\d+) until end of turn\.?\s*$/i);if(m&&Number(m[1])>0&&Number(m[1])<=12)effects.push({effect:"creatureBuff",value:Number(m[1])});}
   if(!effects.length)return null;
-  if(/\\b(counter target spell|destroy target|exile target|return target .* to its owner|sacrifice a creature)\\b/i.test(oracle))return null;
+  if(/\b(counter target spell|destroy target|exile target|return target .* to its owner|sacrifice a creature)\b/i.test(oracle))return null;
   effect=effects.length===1?effects[0].effect:"multi";value=effects[0].value;
   text=effects.map(x=>x.effect==="damage"?"Deal "+x.value+" damage.":x.effect==="lifeLoss"?"Opponent loses "+x.value+" HP.":x.effect==="heal"?"Restore "+x.value+" HP.":x.effect==="block"?"Gain "+x.value+" Guard.":x.effect==="draw"?"Draw "+x.value+" card"+(x.value===1?"":"s")+".":x.effect==="discard"?"Opponent discards "+x.value+" random card"+(x.value===1?"":"s")+".":x.effect==="mill"?"Opponent mills "+x.value+" card"+(x.value===1?"":"s")+".":x.effect==="millSelf"?"You mill "+x.value+" card"+(x.value===1?"":"s")+".":"All your creatures get +"+x.value+" damage for this battle.").join(" ");
   if(effects.length>1)raw.__manaRunEffects=effects;
