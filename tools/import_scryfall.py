@@ -23,7 +23,7 @@ API_URL = "https://api.scryfall.com/bulk-data"
 USER_AGENT = "ManaRunPrototype/0.2 (Scryfall bulk importer)"
 ALLOWED_LAYOUTS = {"normal"}
 EXCLUDED_TYPES = {"token", "emblem", "scheme", "plane", "phenomenon", "vanguard", "conspiracy"}
-ALLOWED_CARD_TYPES = {"Creature", "Instant", "Sorcery", "Enchantment", "Artifact", "Battle", "Planeswalker"}
+ALLOWED_CARD_TYPES = {"Creature", "Instant", "Sorcery", "Enchantment", "Artifact", "Battle", "Planeswalker", "Land"}
 
 def request(url: str) -> bytes:
     req = urllib.request.Request(url, headers={
