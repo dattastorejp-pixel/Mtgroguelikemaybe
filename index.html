@@ -223,7 +223,38 @@ function endTurn(){
  playerBlock=0;playerLands.forEach(land=>land.tapped=false);manaPool={W:0,U:0,B:0,R:0,G:0};landPlayedThisTurn=false;turn++;drawPlayer(2);drawEnemy(2);phase="player";chooseIntent();render();
 }
 function tapPlayerLand(id){if(phase!=="player")return;const land=playerLands.find(item=>item.id===id);if(!land||land.tapped)return;land.tapped=true;manaPool[land.manaColor]++;log(land.name+" produces "+land.manaColor+" mana.");render();}
-function winBattle(){phase="over";wins++;const need=Math.max(0,40-playerDeck.length);const candidates=shuffle(enemyRegistered);lastStolen=candidates.slice(0,Math.min(need,candidates.length));playerDeck.push(...lastStolen.map((c,i)=>({...c,id:"stolen"+battleNo+"-"+i+"-"+Math.random().toString(36).slice(2,6)})));$("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at 40 cards. No refill needed.</span>';$("rewardStolen").textContent=lastStolen.length;$("rewardDeck").textContent=playerDeck.length+" / 40";$("rewardConsumed").textContent=consumed;$("nextBattle").textContent="Next encounter →";log("Victory! Stole "+lastStolen.length+" card(s) from the original registered archive.");setScreen("reward");}
+function selectVictoryRewards(archive,deck){
+ const slots=Math.max(0,40-deck.length);
+ if(!slots)return [];
+ const currentLands=deck.filter(card=>card.type==="Land").length;
+ const landsNeeded=Math.max(0,16-currentLands);
+ const archiveLands=shuffle(archive.filter(card=>card.type==="Land"));
+ const stolenLands=archiveLands.slice(0,Math.min(slots,landsNeeded));
+ const remainingSlots=slots-stolenLands.length;
+ // Shuffling the nonland archive preserves its creature-to-spell ratio naturally.
+ const archiveCreaturesAndSpells=shuffle(archive.filter(card=>card.type!=="Land"));
+ const stolenOthers=archiveCreaturesAndSpells.slice(0,remainingSlots);
+ // If the archive has too few nonlands, use any remaining lands to fill the deck.
+ const selectedIds=new Set([...stolenLands,...stolenOthers].map(card=>card.id));
+ const extraLands=shuffle(archiveLands.filter(card=>!selectedIds.has(card.id)))
+   .slice(0,Math.max(0,remainingSlots-stolenOthers.length));
+ return [...stolenLands,...stolenOthers,...extraLands];
+}
+function winBattle(){
+ phase="over";wins++;
+ lastStolen=selectVictoryRewards(enemyRegistered,playerDeck);
+ playerDeck.push(...lastStolen.map((c,i)=>({...c,id:"stolen"+battleNo+"-"+i+"-"+Math.random().toString(36).slice(2,6)})));
+ $("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at 40 cards. No refill needed.</span>';
+ $("rewardStolen").textContent=lastStolen.length;
+ $("rewardDeck").textContent=playerDeck.length+" / 40";
+ $("rewardConsumed").textContent=consumed;
+ $("nextBattle").textContent="Next encounter →";
+ const lands=lastStolen.filter(card=>card.type==="Land").length;
+ const creatures=lastStolen.filter(card=>card.type==="Creature").length;
+ const spells=lastStolen.length-lands-creatures;
+ log("Victory! Stole "+lastStolen.length+" card(s): "+lands+" lands, "+creatures+" creatures, "+spells+" spells.");
+ setScreen("reward");
+}
 function loseBattle(){phase="over";setScreen("defeat");}
 
 const CATALOGUE_DB = "mana-run-card-catalogue";
