@@ -1,0 +1,4 @@
+# Generated Scryfall catalogue (large; rebuild with tools/import_scryfall.py)
+data/
+__pycache__/
+*.py[cod]
