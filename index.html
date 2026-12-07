@@ -328,7 +328,7 @@ function selectVictoryRewards(archive){
  if(lands.length!==2||nonlands.length!==3)throw new Error("Enemy archive must contain at least 2 lands and 3 nonland cards.");
  return [...lands,...nonlands];
 }
-let deckTrimSelection=new Set(),stolenCardPreviewId=null;
+let deckTrimSelection=new Set(),stolenCardPreviewId=null,trimCardPreviewId=null;
 function renderDeckTrim(){
  deckTrimSelection=new Set();
  const lands=playerDeck.filter(card=>card.type==="Land"),nonlands=playerDeck.filter(card=>card.type!=="Land");
