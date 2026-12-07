@@ -11,7 +11,7 @@ Open `index.html` in a modern desktop or mobile browser. No build step or depend
 - Start either the original demo run or a **Real Card Run** built from imported Scryfall card data.
 - Both modes start with a 40-card collection: 24 nonlands and 16 basic lands.
 - Draw five cards at the start of each battle.
-- Each generated 40-card deck contains 24 spells and 16 basic lands.
+- Demo decks contain 24 placeholder spells; Real Card Run decks contain 12 supported real creatures, 12 supported real noncreature cards, and 16 matching basic lands.
 - Play at most one land from your hand each turn; lands remain on the battlefield and can be tapped once per turn to produce their matching color of mana.
 - Spell costs use colored mana symbols plus generic costs (for example, `{1}{R}`); tap lands to add mana to your pool, then play a spell when its cost can be paid. Unspent mana empties at the end of your turn.
 - Draw two more cards at the start of later turns.
@@ -65,7 +65,7 @@ The player's `playerDeck` tracks all cards still available for the run. Drawing 
 ## Play-test status
 
 - Manual browser play-test reported by the project owner: **12/12 checks passed**.
-- Checks covered the 40-card starting collection, drawing, permanent player-card consumption, colored mana payment, land limits and tapping, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout.
+- Those checks covered the original demo mode: the 40-card starting collection, drawing, permanent player-card consumption, colored mana payment, land limits and tapping, guard/block, enemy card consumption and intent, victory rewards from the original enemy archive (including cards already played), the 40-card reward cap, defeat handling, and responsive layout. Real Card Run was added afterward and has not yet been play-tested.
 - This is a user-reported play-test result; no automated test suite or independent cross-browser verification has been run yet.
 
 ## Scryfall card catalogue importer
