@@ -159,7 +159,7 @@ const templates = [
  {name:"Colossal Growth",color:"green",cost:2,type:"Sorcery",icon:"🌳",text:"Deal 10 damage.",effect:"damage",value:10},
  {name:"Verdant Renewal",color:"green",cost:1,type:"Enchantment",icon:"🍃",text:"Restore 6 HP.",effect:"heal",value:6}
 ];
-let playerDeck=[],drawPile=[],hand=[],enemyRegistered=[],enemyCombat=[],enemyDraw=[],enemyHand=[],playerLands=[],enemyLands=[],manaPool={W:0,U:0,B:0,R:0,G:0},landPlayedThisTurn=false,enemyLandPlayedThisTurn=false,playerHp=50,playerMax=50,enemyHp=42,enemyMax=42,playerBlock=0,enemyBlock=0,mana=3,turn=1,wins=0,battleNo=1,consumed=0,enemyUsed=0,enemyName="Goblin Pyromancer",enemyColor="red",enemyEmoji="👺",intentCard=null,phase="player",logLines=[],lastStolen=[];
+let playerDeck=[],drawPile=[],hand=[],enemyRegistered=[],enemyCombat=[],enemyDraw=[],enemyHand=[],playerLands=[],enemyLands=[],manaPool={W:0,U:0,B:0,R:0,G:0},landPlayedThisTurn=false,enemyLandPlayedThisTurn=false,playerHp=50,playerMax=50,enemyHp=42,enemyMax=42,playerBlock=0,enemyBlock=0,turn=1,wins=0,battleNo=1,consumed=0,enemyUsed=0,enemyName="Goblin Pyromancer",enemyColor="red",enemyEmoji="👺",intentCard=null,phase="player",logLines=[],lastStolen=[];
 const shuffle = arr => {const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const COLOR_CODES={white:"W",blue:"U",black:"B",red:"R",green:"G"};
 const BASIC_LANDS={W:{name:"Plains",icon:"☀️",color:"white"},U:{name:"Island",icon:"🌊",color:"blue"},B:{name:"Swamp",icon:"🌑",color:"black"},R:{name:"Mountain",icon:"🔥",color:"red"},G:{name:"Forest",icon:"🌿",color:"green"}};
