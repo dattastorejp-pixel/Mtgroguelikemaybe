@@ -44,6 +44,24 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margi
 .reward{padding:26px;text-align:center}.reward .big{font-size:54px}.reward-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto;max-width:720px}.mini-card{font-size:11px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#ffffff08}
 .notice{padding:11px 13px;border-radius:10px;background:#ffffff08;color:#b9c4d3;font-size:12px;border:1px solid #ffffff12}
 .footer-note{text-align:center;color:#758296;font-size:11px;margin-top:22px}
+
+.library-panel{padding:18px;margin-top:14px}
+.library-import{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}
+.library-import input[type=file]{max-width:100%;color:var(--muted);font-size:13px}
+.library-controls{display:grid;grid-template-columns:minmax(180px,1fr) repeat(2,minmax(130px,180px));gap:10px;margin:16px 0}
+.library-controls input,.library-controls select{width:100%;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#111823;color:#f2f3f6;font:inherit}
+.library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.catalogue-card{border:1px solid var(--line);border-radius:12px;background:linear-gradient(155deg,#253246,#151c27);padding:12px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.catalogue-card img{width:100%;height:150px;object-fit:contain;background:#0d121a;border-radius:8px}
+.catalogue-card .catalogue-name{font-weight:900;font-size:14px;line-height:1.25}
+.catalogue-card .catalogue-meta{font-size:11px;color:var(--muted)}
+.catalogue-card .catalogue-text{font-size:12px;color:#d0d8e3;white-space:pre-wrap;line-height:1.4;max-height:105px;overflow:auto}
+.catalogue-card .catalogue-tag{font-size:10px;color:#e6c98e;text-transform:uppercase;letter-spacing:.08em}
+.library-pages{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0}
+.library-pages span{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-controls{grid-template-columns:1fr 1fr}.library-controls input{grid-column:1/-1}}
+
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:150px}.combat{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}.hand{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){main{padding-top:17px}.rules{grid-template-columns:1fr}.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:175px}.side{grid-template-columns:1fr}.run-head{align-items:flex-start;flex-direction:column}.topmeta .pill:nth-child(2){display:none}}
 </style>
@@ -57,7 +75,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margi
       <div class="eyebrow">A card-consuming roguelike</div>
       <h1>Every spell has<br><span style="color:var(--gold)">a price.</span></h1>
       <p class="lead">Build a 40-card arsenal. Fight rival mages. Every card you play is gone for the run — but every victory lets you steal from the enemy's original registered deck.</p>
-      <div class="actions"><button class="primary" id="startBtn">Begin a run <span aria-hidden="true">→</span></button><button class="ghost" id="howBtn">How to play</button></div>
+      <div class="actions"><button class="primary" id="startBtn">Begin a run <span aria-hidden="true">→</span></button><button class="ghost" id="howBtn">How to play</button><button class="secondary" id="openCollectionBtn">Card collection</button></div>
       <div class="rules"><div class="rule"><b>40 cards</b><span>Your starting collection</span></div><div class="rule"><b>One-time use</b><span>Played cards are consumed forever</span></div><div class="rule"><b>Steal to refill</b><span>Rewards use the enemy's original deck</span></div></div>
     </div>
     <div class="hero-art"><div class="glyph">✦</div></div>
@@ -66,6 +84,25 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margi
     <h3>Prototype rules</h3><p class="lead" style="font-size:13px">Draw 5 cards at the start of combat. You have 3 mana each turn. Play cards to attack, gain guard, or recover health. At end of turn, the enemy plays its telegraphed card. Neither side reshuffles during battle. Cards played by either side leave that combat deck permanently.</p>
     <p class="lead" style="font-size:13px">After victory, random cards are copied from the enemy's immutable registered deck — even if those cards were used during the fight — until your collection reaches 40. If the enemy's registered deck cannot fill the gap, you keep the smaller deck.</p>
   </div>
+</section>
+
+<section id="collection" class="hidden">
+  <div class="run-head"><div><div class="eyebrow">Scryfall catalogue</div><h2 style="margin:5px 0 0">Card collection</h2></div><button class="ghost" id="collectionBack">← Back to home</button></div>
+  <div class="panel library-panel">
+    <h3>Import your card database</h3>
+    <p class="lead" style="font-size:13px;margin-bottom:8px">Choose the <code>cards.json</code> file generated by the Termux importer. The catalogue is saved in this browser for later visits.</p>
+    <div class="library-import"><input id="catalogueFile" type="file" accept=".json,application/json"><span class="notice" id="catalogueStatus" role="status">No catalogue loaded yet.</span></div>
+    <div class="notice">Android / Termux: run <code>termux-setup-storage</code> once, then copy the file with <code>cp ~/Mtgroguelikemaybe/data/cards.json ~/storage/shared/Download/mana-run-cards.json</code>. Select <code>mana-run-cards.json</code> above.</div>
+    <p class="footer-note" style="text-align:left">This browser is a reference catalogue only. Imported cards are not automatically playable, and lands do not change the prototype's fixed 3-mana system.</p>
+  </div>
+  <div class="library-controls">
+    <input id="catalogueSearch" type="search" placeholder="Search card names or Oracle text…" aria-label="Search cards">
+    <select id="catalogueColor" aria-label="Filter by color identity"><option value="all">All colors</option><option value="W">White</option><option value="U">Blue</option><option value="B">Black</option><option value="R">Red</option><option value="G">Green</option><option value="multi">Multicolor</option><option value="none">Colorless</option></select>
+    <select id="catalogueType" aria-label="Filter by card type"><option value="all">All card types</option><option>Creature</option><option>Instant</option><option>Sorcery</option><option>Enchantment</option><option>Artifact</option><option>Planeswalker</option><option>Land</option><option>Battle</option></select>
+  </div>
+  <div class="run-head"><span class="enemy-sub" id="catalogueCount">Import a catalogue to browse cards.</span><button class="ghost" id="clearCatalogueFilters">Clear filters</button></div>
+  <div class="library-grid" id="catalogueResults"></div>
+  <div class="library-pages"><button class="secondary" id="cataloguePrev" disabled>← Previous</button><span id="cataloguePage">Page 0</span><button class="secondary" id="catalogueNext" disabled>Next →</button></div>
 </section>
 
 <section id="game" class="hidden">
@@ -125,7 +162,7 @@ let playerDeck=[],drawPile=[],hand=[],enemyRegistered=[],enemyCombat=[],enemyDra
 const shuffle = arr => {const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const makeCard = (t,i,prefix) => ({...t,id:prefix+"-"+i+"-"+Math.random().toString(36).slice(2,7)});
 function makeDeck(colors,prefix){const pool=templates.filter(t=>colors.includes(t.color));const list=[];for(let i=0;i<40;i++)list.push(makeCard(pool[i%pool.length],i,prefix));return shuffle(list);}
-function setScreen(which){["home","game","reward","defeat"].forEach(x=>$(x).classList.toggle("hidden",x!==which));}
+function setScreen(which){["home","collection","game","reward","defeat"].forEach(x=>$(x).classList.toggle("hidden",x!==which));}
 function log(msg){logLines.unshift(msg);logLines=logLines.slice(0,24);$("log").innerHTML=logLines.map(x=>"<div>"+x+"</div>").join("");}
 function startRun(){playerDeck=makeDeck(["red","blue","green","white","black"],"p");playerHp=playerMax=50;wins=0;battleNo=1;consumed=0;setScreen("game");startBattle();}
 function createEnemy(){const enemies=[
@@ -145,6 +182,114 @@ function playCard(id){if(phase!=="player")return;const idx=hand.findIndex(c=>c.i
 function endTurn(){if(phase!=="player")return;phase="enemy";enemyBlock=0;if(intentCard){const idx=enemyHand.findIndex(c=>c.id===intentCard.id);if(idx>=0){const card=enemyHand.splice(idx,1)[0];enemyCombat=enemyCombat.filter(c=>c.id!==card.id);enemyUsed++;applyEffect(card,"enemy");$("battlefield").textContent=enemyName+" casts "+card.name+" — "+card.text;}}else{$("battlefield").textContent=enemyName+" has no card to play.";}if(playerHp<=0){loseBattle();return;}if(enemyHp<=0){winBattle();return;}playerBlock=0;turn++;mana=3;drawPlayer(2);drawEnemy(2);phase="player";chooseIntent();render();}
 function winBattle(){phase="over";wins++;const need=Math.max(0,40-playerDeck.length);const candidates=shuffle(enemyRegistered);lastStolen=candidates.slice(0,Math.min(need,candidates.length));playerDeck.push(...lastStolen.map((c,i)=>({...c,id:"stolen"+battleNo+"-"+i+"-"+Math.random().toString(36).slice(2,6)})));$("stolenCards").innerHTML=lastStolen.length?lastStolen.map(c=>'<span class="mini-card">'+c.icon+" "+c.name+"</span>").join(""):'<span class="notice">Your deck is already at 40 cards. No refill needed.</span>';$("rewardStolen").textContent=lastStolen.length;$("rewardDeck").textContent=playerDeck.length+" / 40";$("rewardConsumed").textContent=consumed;$("nextBattle").textContent="Next encounter →";log("Victory! Stole "+lastStolen.length+" card(s) from the original registered archive.");setScreen("reward");}
 function loseBattle(){phase="over";setScreen("defeat");}
+
+const CATALOGUE_DB = "mana-run-card-catalogue";
+const CATALOGUE_PAGE_SIZE = 24;
+let catalogueCards = [];
+let cataloguePage = 0;
+let catalogueFiltered = [];
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function catalogueDb(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)){reject(new Error("This browser does not support local catalogue storage."));return;}
+    const request=indexedDB.open(CATALOGUE_DB,1);
+    request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("data"))request.result.createObjectStore("data");};
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error("Could not open browser storage."));
+  });
+}
+async function saveCatalogue(cards){
+  const db=await catalogueDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("data","readwrite");
+    tx.objectStore("data").put(cards,"cards");
+    tx.oncomplete=()=>{db.close();resolve();};
+    tx.onerror=()=>{db.close();reject(tx.error||new Error("Could not save catalogue."));};
+    tx.onabort=()=>{db.close();reject(tx.error||new Error("Catalogue save was cancelled."));};
+  });
+}
+async function loadCatalogue(){
+  const db=await catalogueDb();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("data","readonly");
+    const request=tx.objectStore("data").get("cards");
+    request.onsuccess=()=>resolve(request.result||[]);
+    request.onerror=()=>reject(request.error||new Error("Could not read saved catalogue."));
+    tx.oncomplete=()=>db.close();
+    tx.onerror=()=>{db.close();reject(tx.error||new Error("Could not read saved catalogue."));};
+  });
+}
+function showCatalogueStatus(message){$("catalogueStatus").textContent=message;}
+function importCatalogueFile(file){
+  if(!file)return;
+  showCatalogueStatus("Reading "+file.name+"…");
+  const reader=new FileReader();
+  reader.onerror=()=>showCatalogueStatus("Could not read that file. Try selecting it again.");
+  reader.onload=async()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||""));
+      if(!Array.isArray(parsed)||!parsed.length||!parsed.every(c=>c&&typeof c.name==="string"&&typeof c.type_line==="string"))throw new Error("This does not look like a Mana Run cards.json catalogue.");
+      catalogueCards=parsed;
+      cataloguePage=0;
+      applyCatalogueFilters();
+      showCatalogueStatus("Loaded "+catalogueCards.length.toLocaleString()+" cards from "+file.name+".");
+      try{await saveCatalogue(catalogueCards);showCatalogueStatus("Loaded and saved "+catalogueCards.length.toLocaleString()+" cards in this browser.");}
+      catch(storageError){showCatalogueStatus("Loaded "+catalogueCards.length.toLocaleString()+" cards for this session; browser storage could not save them.");}
+    }catch(error){showCatalogueStatus("Import failed: "+error.message);}
+  };
+  reader.readAsText(file);
+}
+function applyCatalogueFilters(){
+  const query=$("catalogueSearch").value.trim().toLowerCase();
+  const color=$("catalogueColor").value;
+  const type=$("catalogueType").value;
+  catalogueFiltered=catalogueCards.filter(card=>{
+    if(query&&!((card.name||"").toLowerCase().includes(query)||(card.oracle_text||"").toLowerCase().includes(query)||(card.type_line||"").toLowerCase().includes(query)))return false;
+    const identity=card.color_identity||[];
+    if(color==="none"&&identity.length)return false;
+    if(color==="multi"&&identity.length<2)return false;
+    if(["W","U","B","R","G"].includes(color)&&!identity.includes(color))return false;
+    if(type!=="all"&&!(card.type_line||"").split(/[ —]/).includes(type))return false;
+    return true;
+  });
+  cataloguePage=0;
+  renderCataloguePage();
+}
+function renderCataloguePage(){
+  const total=catalogueFiltered.length;
+  const pages=Math.ceil(total/CATALOGUE_PAGE_SIZE);
+  const start=cataloguePage*CATALOGUE_PAGE_SIZE;
+  const items=catalogueFiltered.slice(start,start+CATALOGUE_PAGE_SIZE);
+  $("catalogueCount").textContent= catalogueCards.length ? total.toLocaleString()+" matching cards · "+catalogueCards.length.toLocaleString()+" imported" : "Import a catalogue to browse cards.";
+  $("cataloguePage").textContent=pages?"Page "+(cataloguePage+1)+" of "+pages:"Page 0";
+  $("cataloguePrev").disabled=cataloguePage<=0;
+  $("catalogueNext").disabled=!pages||cataloguePage>=pages-1;
+  $("catalogueResults").innerHTML=items.map(card=>{
+    const image=card.image?'<img src="'+escapeHtml(card.image)+'" alt="'+escapeHtml(card.name)+' card image" loading="lazy" referrerpolicy="no-referrer">':'<div class="art">✧</div>';
+    const stats=card.power!==null&&card.power!==undefined?'<span> · '+escapeHtml(card.power)+'/'+escapeHtml(card.toughness)+'</span>':"";
+    const mana=card.mana_cost?'<div class="catalogue-meta">'+escapeHtml(card.mana_cost)+'</div>':"";
+    return '<article class="catalogue-card">'+image+'<div class="catalogue-name">'+escapeHtml(card.name)+'</div>'+mana+'<div class="catalogue-meta">'+escapeHtml(card.type_line)+stats+'</div><div class="catalogue-tag">'+escapeHtml(card.rarity||"")+' · '+escapeHtml(card.set||"")+'</div><div class="catalogue-text">'+escapeHtml(card.oracle_text||"No Oracle text.")+'</div></article>';
+  }).join("");
+}
+function openCollection(){
+  setScreen("collection");
+  if(catalogueCards.length)return;
+  showCatalogueStatus("Checking this browser for a saved catalogue…");
+  loadCatalogue().then(cards=>{
+    if(cards.length){catalogueCards=cards;applyCatalogueFilters();showCatalogueStatus("Restored "+cards.length.toLocaleString()+" saved cards from this browser.");}
+    else showCatalogueStatus("No catalogue loaded yet. Select your cards.json file above.");
+  }).catch(()=>showCatalogueStatus("No saved catalogue found. Select your cards.json file above."));
+}
+
+$("openCollectionBtn").addEventListener("click",openCollection);
+$("collectionBack").addEventListener("click",()=>setScreen("home"));
+$("catalogueFile").addEventListener("change",event=>importCatalogueFile(event.target.files[0]));
+$("catalogueSearch").addEventListener("input",applyCatalogueFilters);
+$("catalogueColor").addEventListener("change",applyCatalogueFilters);
+$("catalogueType").addEventListener("change",applyCatalogueFilters);
+$("clearCatalogueFilters").addEventListener("click",()=>{$("catalogueSearch").value="";$("catalogueColor").value="all";$("catalogueType").value="all";applyCatalogueFilters();});
+$("cataloguePrev").addEventListener("click",()=>{if(cataloguePage>0){cataloguePage--;renderCataloguePage();}});
+$("catalogueNext").addEventListener("click",()=>{if((cataloguePage+1)*CATALOGUE_PAGE_SIZE<catalogueFiltered.length){cataloguePage++;renderCataloguePage();}});
 $("startBtn").addEventListener("click",startRun);$("howBtn").addEventListener("click",()=>$("how").style.display=$("how").style.display==="none"?"block":"none");$("endTurn").addEventListener("click",endTurn);$("nextBattle").addEventListener("click",()=>{battleNo++;startBattle();});$("newRun").addEventListener("click",startRun);$("restart").addEventListener("click",startRun);
 </script>
 </body>
