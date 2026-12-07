@@ -65,7 +65,7 @@ termux-setup-storage
 cp ~/Mtgroguelikemaybe/data/cards.json ~/storage/shared/Download/mana-run-cards.json
 ```
 
-Grant Termux storage permission when Android prompts. Open Mana Run in your browser, choose **Card collection**, and select `mana-run-cards.json` from Downloads. The catalogue stays local to that browser profile; the large JSON file is not committed to Git.
+Grant Termux storage permission when Android prompts. To serve the game locally from Termux, run `cd ~/Mtgroguelikemaybe && python -m http.server 8000`, then visit `http://127.0.0.1:8000` in your Android browser while the server is running. Choose **Card collection**, and select `mana-run-cards.json` from Downloads. The catalogue stays local to that browser profile; the large JSON file is not committed to Git.
 
 ## Current limitations
 
